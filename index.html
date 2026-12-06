@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boombox</title>
+<style>body{font-family:sans-serif;background:#111;color:#eee;max-width:600px;margin:auto;padding:16px}input,button{font-size:18px;padding:8px}li{cursor:pointer;padding:6px;border-bottom:1px solid #333}li:hover{background:#222}audio{width:100%;margin:12px 0}</style></head><body>
+<h2>Boombox</h2><input id="id" placeholder="Song ID" inputmode="numeric"><button onclick="play(document.getElementById('id').value.trim())">Play</button>
+<div id="now"></div><audio id="a" controls></audio><ul id="list"></ul>
+<script>
+const BASE="https://raw.githubusercontent.com/tencentfurrys/roblox-song-ids/main/";let songs=[];
+fetch(BASE+"songs.json").then(r=>r.json()).then(s=>{songs=s;const ul=document.getElementById('list');s.forEach(x=>{const li=document.createElement('li');li.textContent=x.id+"  "+x.title;li.onclick=()=>play(x.id);ul.appendChild(li)})});
+function play(id){const x=songs.find(s=>s.id==id);const a=document.getElementById('a');
+document.getElementById('now').textContent=x?("Now playing: "+x.title):"Not in library: "+id;if(!x)return;a.src=BASE+"audio/"+x.file;a.play()}
+</script></body></html>
